@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750" role="img" aria-label="Texas Clothing Brand Store product placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6f1e6"/>
+      <stop offset="100%" stop-color="#e8dcc8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <rect x="28" y="28" width="544" height="694" fill="none" stroke="#c0a062" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Minimal hanger + garment silhouette -->
+  <g transform="translate(300,320)" fill="none" stroke="#3b2a1e" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0,-88 C0,-108 26,-110 26,-92 C26,-78 0,-74 0,-60" stroke-width="3.5"/>
+    <path d="M0,-60 L-88,-10 L-76,4 L-68,0 L-68,108 L68,108 L68,0 L76,4 L88,-10 Z" fill="#efe6d6" stroke-width="3"/>
+    <path d="M-24,-46 C-12,-32 12,-32 24,-46" stroke-width="2.5" stroke="#c0a062"/>
+  </g>
+  <!-- Texas star emblem -->
+  <path transform="translate(300,490) scale(1.25)" d="M0,-12 L3.2,-3.8 L12,-3.2 L5.1,2.4 L7.2,11 L0,6.2 L-7.2,11 L-5.1,2.4 L-12,-3.2 L-3.2,-3.8 Z" fill="#c0a062"/>
+  <text x="300" y="542" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="600" fill="#121212" letter-spacing="1.5">TEXAS CLOTHING</text>
+  <text x="300" y="570" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#3b2a1e" fill-opacity="0.72" letter-spacing="3.5">IMAGE UNAVAILABLE</text>
+</svg>

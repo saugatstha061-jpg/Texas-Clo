@@ -1,0 +1,42 @@
+[
+  {
+    "id": "img-hero",
+    "url": "https://i.pinimg.com/736x/3b/e1/1f/3be11f8a4a87b0b24b59a665e014dec9.jpg",
+    "title": "Fall / Winter Hero Banner",
+    "description": "Model wearing tailored outerwear from the Texas Clothing Brand Store fall collection.",
+    "category": "hero",
+    "targetId": ""
+  },
+  {
+    "id": "img-cat-men",
+    "url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=85",
+    "title": "Men's Clothing Category",
+    "description": "Men's clothing collection showcase card.",
+    "category": "category-men",
+    "targetId": ""
+  },
+  {
+    "id": "img-cat-women",
+    "url": "https://images.unsplash.com/photo-1779406166699-662a041a12a9?auto=format&fit=crop&w=900&q=85",
+    "title": "Women's Clothing Category",
+    "description": "Women's clothing collection showcase card.",
+    "category": "category-women",
+    "targetId": ""
+  },
+  {
+    "id": "img-cat-accessories",
+    "url": "https://images.unsplash.com/photo-1605733513597-a8f8341084e6?auto=format&fit=crop&w=900&q=85",
+    "title": "Accessories Category",
+    "description": "Accessories collection showcase card.",
+    "category": "category-accessories",
+    "targetId": ""
+  },
+  {
+    "id": "img-login-banner",
+    "url": "https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=900&q=85",
+    "title": "Login Page Visual",
+    "description": "Texas Clothing Brand Store menswear editorial.",
+    "category": "login-banner",
+    "targetId": ""
+  }
+]

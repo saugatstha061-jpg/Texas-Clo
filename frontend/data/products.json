@@ -1,0 +1,365 @@
+[
+  {
+    "id": "p01",
+    "name": "Rancher Wool Overcoat",
+    "category": "men",
+    "price": 43950,
+    "oldPrice": 53050,
+    "discountPrice": 0,
+    "rating": 4.8,
+    "reviews": 112,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "Charcoal", "hex": "#2b2723" },
+      { "name": "Camel", "hex": "#b08a5c" }
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1596216180471-61379344936c?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1603817399543-15c3120cd5be?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1467493330285-2fe6a9f97483?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "A tailored wool overcoat cut for cold fronts and long drives. Structured shoulders, horn-effect buttons, and a fall that skims just past the knee.",
+    "tags": ["bestSeller", "trending"],
+    "stock": 18,
+    "status": "active"
+  },
+  {
+    "id": "p02",
+    "name": "Prairie Silk Slip Dress",
+    "category": "women",
+    "price": 25100,
+    "oldPrice": 0,
+    "discountPrice": 0,
+    "rating": 4.9,
+    "reviews": 87,
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": [
+      { "name": "Ivory", "hex": "#efe6d8" },
+      { "name": "Dark Brown", "hex": "#3b2a1e" }
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1675186049409-f9f8f60ebb5e?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "Bias-cut silk that moves the way good silk should. A quiet, confident piece for dinners, gallery openings, or anywhere worth dressing for.",
+    "tags": ["newArrival", "trending"],
+    "stock": 24,
+    "status": "active"
+  },
+  {
+    "id": "p03",
+    "name": "Lone Star Leather Belt",
+    "category": "accessories",
+    "price": 11850,
+    "oldPrice": 14450,
+    "discountPrice": 0,
+    "rating": 4.7,
+    "reviews": 203,
+    "sizes": ["32", "34", "36", "38", "40"],
+    "colors": [
+      { "name": "Whiskey", "hex": "#8a5a2b" },
+      { "name": "Black", "hex": "#141414" }
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1702374114952-22041fd8c880?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "Full-grain leather, hand-burnished edges, and a solid brass buckle finished in antique gold. Built to outlast the trend cycle.",
+    "tags": ["bestSeller"],
+    "stock": 40,
+    "status": "active"
+  },
+  {
+    "id": "p04",
+    "name": "Mesquite Denim Jacket",
+    "category": "men",
+    "price": 22050,
+    "oldPrice": 0,
+    "discountPrice": 0,
+    "rating": 4.6,
+    "reviews": 64,
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [
+      { "name": "Indigo", "hex": "#2c3446" },
+      { "name": "Stonewash", "hex": "#8291a3" }
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1708523842501-1619478cea1f?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "Heavyweight selvedge denim with a boxy, worn-in fit from the first wear. Reinforced stitching at every seam that takes strain.",
+    "tags": ["newArrival"],
+    "stock": 30,
+    "status": "active"
+  },
+  {
+    "id": "p05",
+    "name": "Gilded Hoop Earrings",
+    "category": "accessories",
+    "price": 7900,
+    "oldPrice": 0,
+    "discountPrice": 0,
+    "rating": 4.9,
+    "reviews": 41,
+    "sizes": ["One Size"],
+    "colors": [
+      { "name": "Gold", "hex": "#c0a062" }
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1771173652661-8245a9d94095?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1778182530965-b7dd00070c17?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "14k gold-plated hoops with a hammered finish that catches the light without shouting about it.",
+    "tags": ["trending", "newArrival"],
+    "stock": 55,
+    "status": "active"
+  },
+  {
+    "id": "p06",
+    "name": "Sundown Suede Blazer",
+    "category": "women",
+    "price": 37250,
+    "oldPrice": 43950,
+    "discountPrice": 0,
+    "rating": 4.8,
+    "reviews": 58,
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": [
+      { "name": "Terracotta", "hex": "#a15c3e" },
+      { "name": "Black", "hex": "#141414" }
+    ],
+    "images": [
+      "https://www.studiosuits.com/cdn/shop/files/lightbrownsuedeleatherblazerlk_1_742e1fd8-004b-433a-a8d1-904173f51815_1500x.jpg?v=1765606872",
+      "https://images.unsplash.com/photo-1538242965072-2a5b44b1b4b3?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "Genuine suede, single-button close, and a nipped waist that flatters over denim or tailored trousers alike.",
+    "tags": ["bestSeller", "trending"],
+    "stock": 20,
+    "status": "active"
+  },
+  {
+    "id": "p07",
+    "name": "Cattleman Straw Hat",
+    "category": "accessories",
+    "price": 14600,
+    "oldPrice": 0,
+    "discountPrice": 0,
+    "rating": 4.5,
+    "reviews": 33,
+    "sizes": ["S/M", "L/XL"],
+    "colors": [
+      { "name": "Natural", "hex": "#d9c39a" }
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1585095949331-5feb1219fd9f?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1556743630-60ec5c685f78?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "Hand-woven palm straw with a grosgrain band, shaped for a classic cattleman crown that holds up to the sun.",
+    "tags": ["newArrival"],
+    "stock": 15,
+    "status": "active"
+  },
+  {
+    "id": "p08",
+    "name": "Homestead Knit Sweater",
+    "category": "men",
+    "price": 17000,
+    "oldPrice": 20500,
+    "discountPrice": 0,
+    "rating": 4.7,
+    "reviews": 76,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "Oatmeal", "hex": "#ded1b8" },
+      { "name": "Forest", "hex": "#3a4636" }
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1666298865907-acd0c572965f?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "Chunky-knit merino wool with ribbed cuffs and hem. Made for cool mornings on the porch.",
+    "tags": ["bestSeller"],
+    "stock": 27,
+    "status": "active"
+  },
+  {
+    "id": "p09",
+    "name": "Canyon Wide-Leg Trousers",
+    "category": "women",
+    "price": 19450,
+    "oldPrice": 0,
+    "discountPrice": 0,
+    "rating": 4.6,
+    "reviews": 29,
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": [
+      { "name": "Clay", "hex": "#b06a45" },
+      { "name": "Black", "hex": "#141414" }
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1767631338127-8cd80ee2f9df?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1774005906344-57048d3f5856?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "High-rise, wide-leg tailoring in a soft twill that drapes clean from waist to hem.",
+    "tags": ["newArrival", "trending"],
+    "stock": 33,
+    "status": "active"
+  },
+  {
+    "id": "p10",
+    "name": "Frontier Leather Boots",
+    "category": "men",
+    "price": 48650,
+    "oldPrice": 57750,
+    "discountPrice": 0,
+    "rating": 4.9,
+    "reviews": 149,
+    "sizes": ["8", "9", "10", "11", "12"],
+    "colors": [
+      { "name": "Cognac", "hex": "#8a4a2b" },
+      { "name": "Black", "hex": "#141414" }
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1577387280394-12fd9389ac86?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1605733160314-4fc7dac4bb16?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "Goodyear-welted full-grain leather boots, built by hand to be resoled, not replaced.",
+    "tags": ["bestSeller", "trending"],
+    "stock": 12,
+    "status": "active"
+  },
+  {
+    "id": "p11",
+    "name": "Amarillo Linen Shirt",
+    "category": "men",
+    "price": 13400,
+    "oldPrice": 0,
+    "discountPrice": 0,
+    "rating": 4.4,
+    "reviews": 22,
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [
+      { "name": "White", "hex": "#f7f4ee" },
+      { "name": "Sand", "hex": "#cdb68d" }
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1567443022715-0d7ad3a48a9b?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "Breathable European linen with a relaxed collar and mother-of-pearl buttons.",
+    "tags": ["newArrival"],
+    "stock": 38,
+    "status": "active"
+  },
+  {
+    "id": "p12",
+    "name": "Gold Star Pendant Necklace",
+    "category": "accessories",
+    "price": 9750,
+    "oldPrice": 0,
+    "discountPrice": 0,
+    "rating": 4.8,
+    "reviews": 19,
+    "sizes": ["One Size"],
+    "colors": [
+      { "name": "Gold", "hex": "#c0a062" }
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "A single, understated star on a fine gold chain. Layer it or wear it alone.",
+    "tags": ["trending"],
+    "stock": 60,
+    "status": "active"
+  },
+  {
+    "id": "p13",
+    "name": "Waverly Cropped Cardigan",
+    "category": "women",
+    "price": 14900,
+    "oldPrice": 17950,
+    "discountPrice": 0,
+    "rating": 4.5,
+    "reviews": 37,
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": [
+      { "name": "Beige", "hex": "#e8dcc8" },
+      { "name": "Dark Brown", "hex": "#3b2a1e" }
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1610288311735-39b7facbd095?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1588271968087-4c51abe05afc?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "Cropped, button-front cardigan in a soft cotton-cashmere blend. Layers over everything.",
+    "tags": ["bestSeller"],
+    "stock": 21,
+    "status": "active"
+  },
+  {
+    "id": "p14",
+    "name": "Dusty Trail Chino Shorts",
+    "category": "men",
+    "price": 10350,
+    "oldPrice": 0,
+    "discountPrice": 0,
+    "rating": 4.3,
+    "reviews": 14,
+    "sizes": ["30", "32", "34", "36", "38"],
+    "colors": [
+      { "name": "Khaki", "hex": "#c3a877" },
+      { "name": "Navy", "hex": "#232c3d" }
+    ],
+    "images": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlT_IWuerWkFZFSjiRXiIjBE2RX7LEafbcmkpKYu_1Z2VL50jA2F3Sr4A&s=10",
+      "https://images.unsplash.com/photo-1629185752193-0d25bb978c04?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "Mid-weight cotton chino shorts with a tailored taper, cut just above the knee.",
+    "tags": ["newArrival"],
+    "stock": 46,
+    "status": "active"
+  },
+  {
+    "id": "p15",
+    "name": "Marigold Wrap Blouse",
+    "category": "women",
+    "price": 11250,
+    "oldPrice": 0,
+    "discountPrice": 0,
+    "rating": 4.6,
+    "reviews": 26,
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": [
+      { "name": "Marigold", "hex": "#c98a2c" },
+      { "name": "Ivory", "hex": "#efe6d8" }
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1544985052-b51c2e3a73ad?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1704775991298-38b9139fdad9?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1510074229140-bdfc2ff28550?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "A soft wrap silhouette in washed viscose, finished with a self-tie waist.",
+    "tags": ["trending"],
+    "stock": 29,
+    "status": "active"
+  },
+  {
+    "id": "p16",
+    "name": "Ranch Hand Work Gloves",
+    "category": "accessories",
+    "price": 6400,
+    "oldPrice": 7600,
+    "discountPrice": 0,
+    "rating": 4.2,
+    "reviews": 11,
+    "sizes": ["S/M", "L/XL"],
+    "colors": [
+      { "name": "Tan", "hex": "#c9a679" }
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1581803361838-0bc4947fb0c4?auto=format&fit=crop&w=900&q=85"
+    ],
+    "description": "Goat-leather gloves, reinforced palm, broken in soft from day one.",
+    "tags": ["bestSeller"],
+    "stock": 50,
+    "status": "active"
+  }
+]

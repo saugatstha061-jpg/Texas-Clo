@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details — Texas Clothing Brand Store</title>
+<meta name="description" content="Product details from the Texas Clothing Brand Store collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="product">
+
+<div class="topbar">Free shipping on orders over Rs 15,000 &nbsp;·&nbsp; Handcrafted in Texas since 2014</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <button class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="burger"><span></span><span></span><span></span></span></button>
+
+    <a href="index.html" class="logo">
+      <span class="star-mark"><svg viewBox="0 0 20 20"><path d="M10 0l2.9 6.6 7.1.7-5.4 4.9 1.6 7-6.2-3.6L3.8 19.2l1.6-7L0 7.3l7.1-.7L10 0z"/></svg></span>
+      <span>Texas Clothing Brand Store<span class="sub">Est. Texas</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="shop.html?category=men">Men</a>
+      <a href="shop.html?category=women">Women</a>
+      <a href="shop.html?sort=newest">New Arrivals</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn search-toggle" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <a href="login.html" class="icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <a href="cart.html" class="icon-btn" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="search-box">
+    <div class="container">
+      <form role="search">
+        <svg viewBox="0 0 24 24" width="18" height="18" style="stroke:#3b2a1e;fill:none;stroke-width:1.6"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Search for coats, denim, boots…" aria-label="Search products">
+      </form>
+    </div>
+  </div>
+
+  <div class="mobile-menu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="shop.html?category=men">Men</a></li>
+      <li><a href="shop.html?category=women">Women</a></li>
+      <li><a href="shop.html?sort=newest">New Arrivals</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="breadcrumb" style="padding:1.1rem var(--space-md);max-width:var(--container);margin:0 auto;">
+  <a href="index.html">Home</a><span class="sep">/</span><a href="shop.html">Shop</a><span class="sep">/</span><span id="pdCategoryCrumb">Product</span>
+</div>
+
+<section class="section-tight" style="padding-top:0;">
+  <div class="container">
+    <div class="product-detail">
+      <div class="gallery">
+        <div class="gallery-main"><img id="pdMainImage" src="" alt="Product image"></div>
+        <div class="gallery-thumbs" id="pdThumbs"></div>
+      </div>
+
+      <div class="pd-info">
+        <div class="product-cat" id="pdCategory">&nbsp;</div>
+        <h1 id="pdTitle">Loading product…</h1>
+        <div class="pd-rating" id="pdRating"></div>
+        <div class="pd-price" id="pdPrice"></div>
+        <p class="pd-desc" id="pdDescription"></p>
+        <div class="pd-stock" id="pdStock"></div>
+
+        <div class="pd-block">
+          <h4>Size</h4>
+          <div class="size-pills" id="pdSizes"></div>
+        </div>
+
+        <div class="pd-block">
+          <h4>Color <span class="selected-color-name" id="pdColorName"></span></h4>
+          <div class="color-options" id="pdColors"></div>
+        </div>
+
+        <div class="pd-block">
+          <h4>Quantity</h4>
+          <div class="qty-selector">
+            <button type="button" data-qty-step="-1" aria-label="Decrease quantity">&minus;</button>
+            <input type="number" id="pdQty" value="1" min="1" aria-label="Quantity">
+            <button type="button" data-qty-step="1" aria-label="Increase quantity">&plus;</button>
+          </div>
+        </div>
+
+        <div class="pd-actions">
+          <button type="button" id="pdAddToCart" class="btn btn-outline">Add to Cart</button>
+          <button type="button" id="pdBuyNow" class="btn btn-primary">Buy Now</button>
+        </div>
+
+        <div class="pd-meta">
+          <span>Free returns within 30 days</span>
+          <span>Ships from Kathmandu within 2–4 business days</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="related-products">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">You Might Also Like</span>
+          <h2>Related Products</h2>
+        </div>
+      </div>
+      <div class="product-grid" id="relatedProducts">
+        <div class="skeleton" style="aspect-ratio:3/4"></div>
+        <div class="skeleton" style="aspect-ratio:3/4"></div>
+        <div class="skeleton" style="aspect-ratio:3/4"></div>
+        <div class="skeleton" style="aspect-ratio:3/4"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <span class="star-mark"><svg viewBox="0 0 20 20"><path d="M10 0l2.9 6.6 7.1.7-5.4 4.9 1.6 7-6.2-3.6L3.8 19.2l1.6-7L0 7.3l7.1-.7L10 0z"/></svg></span>
+          Texas Clothing Brand Store
+        </div>
+        <p>Independent fashion house crafting tailored outerwear, denim, and leather goods with Texas character, since 2014.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 9h3V5h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V9a1 1 0 0 1 1-1z"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 17c1-3 1.5-5 1.5-5m0 0A2.5 2.5 0 1 1 15 10.5c0 2-1 3.5-2.5 3.5S10 13 10 12"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html?category=men">Men</a></li>
+          <li><a href="shop.html?category=women">Women</a></li>
+          <li><a href="shop.html?category=accessories">Accessories</a></li>
+          <li><a href="shop.html?sort=newest">New Arrivals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Shipping &amp; Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="login.html">My Account</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Thamel Marg, Ward No. 26<br>Kathmandu 44600, Nepal</p>
+        <p style="margin-top:0.6rem;">hello@texasclothingbrand.com<br>+977-1-4123456</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Texas Clothing Brand Store. All rights reserved.</span>
+      <div class="footer-payments">
+        <span>VISA</span><span>MC</span><span>AMEX</span><span>PayPal</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/products.js"></script>
+<script>
+  document.addEventListener("tcb:productsReady", function () {
+    var title = document.getElementById("pdTitle");
+    var crumb = document.getElementById("pdCategoryCrumb");
+    if (title && crumb) crumb.textContent = title.textContent;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Texas Clothing Brand Store</title>
+<meta name="description" content="Store admin dashboard: products, inventory, orders, customers, and subscribers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-locked">
+
+<div class="admin-bar">
+  <div class="admin-bar-inner">
+    <a href="admin.html" class="admin-brand">
+      <span class="admin-star"><svg viewBox="0 0 20 20"><path d="M10 0l2.9 6.6 7.1.7-5.4 4.9 1.6 7-6.2-3.6L3.8 19.2l1.6-7L0 7.3l7.1-.7L10 0z"/></svg></span>
+      <span><strong>Texas Clothing</strong><small>Store Admin</small></span>
+    </a>
+    <div class="admin-bar-actions">
+      <span class="admin-db-pill" id="adminDbBadge" title="Active database engine">—</span>
+      <span class="admin-who" id="adminWho"></span>
+      <a href="shop.html" class="admin-btn admin-btn-gold" aria-label="Visit Shop">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l1.5-5h15L21 9"></path>
+          <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path>
+          <path d="M9 20v-6h6v6"></path>
+        </svg>
+        Visit Shop
+      </a>
+      <button type="button" id="adminLogout" class="admin-btn admin-btn-dark">Log out</button>
+    </div>
+  </div>
+  <nav class="admin-subnav" aria-label="Dashboard sections">
+    <div class="admin-subnav-inner">
+      <a href="#overviewSection">Overview</a>
+      <a href="#productsSection">Products</a>
+      <a href="#ordersSection">Orders</a>
+      <a href="#cartsSection">Carts</a>
+      <a href="#usersSection">Users &amp; Subscribers</a>
+      <a href="#imageManagementPanel">Site Images</a>
+    </div>
+  </nav>
+</div>
+
+<main class="admin-main">
+
+  <div class="admin-head" id="overviewSection">
+    <div>
+      <span class="admin-eyebrow">Overview</span>
+      <h1>Dashboard</h1>
+    </div>
+    <div class="admin-head-actions">
+      <button type="button" id="openAddProductTopBtn" class="admin-btn admin-btn-gold">+ Add Product</button>
+      <button type="button" id="adminRefresh" class="admin-btn">Refresh data</button>
+    </div>
+  </div>
+
+  <p class="admin-toast" id="adminToast" role="status" aria-live="polite"></p>
+
+  <!-- ============ STAT CARDS ============ -->
+  <section class="admin-stats" id="adminStats" aria-label="Key statistics">
+    <div class="admin-stat">
+      <span class="admin-stat-label">Products</span>
+      <strong class="admin-stat-value" id="statProducts">—</strong>
+      <small class="admin-stat-sub" id="statProductsSub"></small>
+    </div>
+    <div class="admin-stat">
+      <span class="admin-stat-label">Inventory Units</span>
+      <strong class="admin-stat-value" id="statUnits">—</strong>
+      <small class="admin-stat-sub" id="statUnitsSub"></small>
+    </div>
+    <div class="admin-stat">
+      <span class="admin-stat-label">Inventory Value</span>
+      <strong class="admin-stat-value" id="statInventoryValue">—</strong>
+      <small class="admin-stat-sub" id="statInventoryValueSub"></small>
+    </div>
+    <div class="admin-stat">
+      <span class="admin-stat-label">Orders</span>
+      <strong class="admin-stat-value" id="statOrders">—</strong>
+      <small class="admin-stat-sub" id="statOrdersSub"></small>
+    </div>
+    <div class="admin-stat">
+      <span class="admin-stat-label">Order Revenue</span>
+      <strong class="admin-stat-value" id="statRevenue">—</strong>
+      <small class="admin-stat-sub" id="statRevenueSub"></small>
+    </div>
+    <div class="admin-stat">
+      <span class="admin-stat-label">Registered Users</span>
+      <strong class="admin-stat-value" id="statUsers">—</strong>
+      <small class="admin-stat-sub" id="statUsersSub"></small>
+    </div>
+    <div class="admin-stat">
+      <span class="admin-stat-label">Subscribers</span>
+      <strong class="admin-stat-value" id="statSubscribers">—</strong>
+      <small class="admin-stat-sub" id="statSubscribersSub"></small>
+    </div>
+    <div class="admin-stat">
+      <span class="admin-stat-label">Active Carts</span>
+      <strong class="admin-stat-value" id="statCarts">—</strong>
+      <small class="admin-stat-sub" id="statCartsSub"></small>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCT MANAGEMENT ============ -->
+  <section class="admin-panel" id="productsSection">
+    <div class="admin-panel-head">
+      <div class="admin-panel-head-title">
+        <h2 class="admin-panel-title" style="margin:0;padding:0;border:none;">Product Management</h2>
+        <span class="admin-count-pill" id="prodSummaryPill">0 products</span>
+      </div>
+      <div class="admin-panel-head-actions">
+        <button type="button" id="openAddProductBtn" class="admin-btn admin-btn-gold">+ Add Product</button>
+      </div>
+    </div>
+
+    <div class="admin-stock-stats" aria-label="Stock statistics">
+      <div class="admin-order-stat total">
+        <span class="admin-order-stat-label">Total Products</span>
+        <strong class="admin-order-stat-value" id="prodStatTotal">0</strong>
+      </div>
+      <div class="admin-order-stat units">
+        <span class="admin-order-stat-label">Total Stock Units</span>
+        <strong class="admin-order-stat-value" id="prodStatUnits">0</strong>
+      </div>
+      <div class="admin-order-stat pending">
+        <span class="admin-order-stat-label">Low Stock Products</span>
+        <strong class="admin-order-stat-value" id="prodStatLow">0</strong>
+      </div>
+      <div class="admin-order-stat cancelled">
+        <span class="admin-order-stat-label">Out of Stock Products</span>
+        <strong class="admin-order-stat-value" id="prodStatOut">0</strong>
+      </div>
+    </div>
+
+    <div class="admin-mini-stats" id="prodMiniStats" aria-label="Product health summary">
+      <span class="admin-mini-stat">Active: <strong id="prodStatActive">0</strong></span>
+      <span class="admin-mini-stat">Inactive: <strong id="prodStatInactive">0</strong></span>
+      <span class="admin-mini-stat warn">Missing images: <strong id="prodStatNoImg">0</strong></span>
+    </div>
+
+    <div class="admin-prod-toolbar">
+      <input type="search" id="prodSearch" class="admin-search-input" placeholder="Search name, ID, category…" aria-label="Search products">
+      <select id="prodCatFilter" class="admin-status-select" aria-label="Filter by category">
+        <option value="">All Categories</option>
+        <option value="men">Men</option>
+        <option value="women">Women</option>
+        <option value="accessories">Accessories</option>
+      </select>
+      <select id="prodStatusFilter" class="admin-status-select" aria-label="Filter by status">
+        <option value="">All Status</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+      </select>
+      <select id="prodStockFilter" class="admin-status-select" aria-label="Filter by stock or attribute">
+        <option value="">All Stock / Tags</option>
+        <option value="in">In Stock</option>
+        <option value="low">Low Stock (&le;5)</option>
+        <option value="out">Out of Stock</option>
+        <option value="noimg">Missing Images</option>
+        <option value="featured">Featured Products</option>
+      </select>
+      <select id="prodSort" class="admin-status-select" aria-label="Sort products">
+        <option value="default">Sort: Catalog ID</option>
+        <option value="newest">Newest First</option>
+        <option value="nameAsc">Name: A–Z</option>
+        <option value="priceLow">Price: Low–High</option>
+        <option value="priceHigh">Price: High–Low</option>
+        <option value="stockLow">Stock: Low–High</option>
+      </select>
+      <button type="button" id="prodFilterReset" class="admin-btn admin-btn-sm">Reset</button>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Sizes &amp; Colors</th>
+            <th>Price / Discount</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Rating</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="inventoryBody"></tbody>
+      </table>
+    </div>
+
+    <div class="admin-pagination-bar">
+      <span class="admin-pagination-info" id="prodPageInfo">Showing 0 products</span>
+      <div class="admin-pagination" id="prodPagination"></div>
+    </div>
+  </section>
+
+  <!-- ============ CHARTS ============ -->
+  <section class="admin-grid admin-charts">
+    <div class="admin-panel">
+      <h2 class="admin-panel-title">Products by Category</h2>
+      <div id="chartCategory" class="admin-bars"></div>
+    </div>
+    <div class="admin-panel">
+      <h2 class="admin-panel-title">Inventory Value by Category</h2>
+      <div id="chartValue" class="admin-bars"></div>
+    </div>
+  </section>
+
+  <!-- ============ ORDER MANAGEMENT ============ -->
+  <section class="admin-panel" id="ordersSection">
+    <div class="admin-panel-head">
+      <div class="admin-panel-head-title">
+        <h2 class="admin-panel-title" style="margin:0;padding:0;border:none;">Order Management</h2>
+        <span class="admin-count-pill" id="orderSummaryPill">0 orders</span>
+      </div>
+      <div class="admin-panel-head-actions">
+        <button type="button" id="ordersRefreshBtn" class="admin-btn admin-btn-sm">Refresh Orders</button>
+      </div>
+    </div>
+
+    <div class="admin-order-stats" aria-label="Order statistics">
+      <div class="admin-order-stat total">
+        <span class="admin-order-stat-label">Total Orders</span>
+        <strong class="admin-order-stat-value" id="statOrdersTotal">0</strong>
+      </div>
+      <div class="admin-order-stat pending">
+        <span class="admin-order-stat-label">Pending Orders</span>
+        <strong class="admin-order-stat-value" id="statOrdersPending">0</strong>
+      </div>
+      <div class="admin-order-stat delivered">
+        <span class="admin-order-stat-label">Delivered Orders</span>
+        <strong class="admin-order-stat-value" id="statOrdersDelivered">0</strong>
+      </div>
+      <div class="admin-order-stat cancelled">
+        <span class="admin-order-stat-label">Canceled Orders</span>
+        <strong class="admin-order-stat-value" id="statOrdersCanceled">0</strong>
+      </div>
+    </div>
+
+    <div class="admin-prod-toolbar">
+      <input type="search" id="orderSearch" class="admin-search-input" placeholder="Search Order ID, customer, phone, product…" aria-label="Search orders">
+      <select id="orderStatusFilter" class="admin-status-select" aria-label="Filter orders by status">
+        <option value="">All Statuses</option>
+        <option value="pending">Pending</option>
+        <option value="delivered">Delivered</option>
+        <option value="cancelled">Canceled</option>
+      </select>
+      <button type="button" id="orderFilterReset" class="admin-btn admin-btn-sm">Reset</button>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table admin-orders-table">
+        <thead>
+          <tr>
+            <th>Order ID / Date</th>
+            <th>Customer &amp; Contact</th>
+            <th>Delivery Address</th>
+            <th>Ordered Products</th>
+            <th>Payment</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody">
+          <tr><td colspan="7" class="admin-empty">No orders yet — checkout on the cart page records orders here.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ CART DATA ============ -->
+  <section class="admin-panel" id="cartsSection">
+    <h2 class="admin-panel-title">Cart Data</h2>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Cart</th>
+            <th>Product</th>
+            <th>Size</th>
+            <th>Color</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Line Total</th>
+          </tr>
+        </thead>
+        <tbody id="cartsBody">
+          <tr><td colspan="7" class="admin-empty">No items in the cart right now.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ USER MANAGEMENT ============ -->
+  <section class="admin-panel" id="usersSection">
+    <div class="admin-panel-head">
+      <div class="admin-panel-head-title">
+        <h2 class="admin-panel-title" style="margin:0;padding:0;border:none;">User Management</h2>
+        <span class="admin-count-pill" id="userSummaryPill">0 users</span>
+      </div>
+      <div class="admin-panel-head-actions">
+        <button type="button" id="usersRefreshBtn" class="admin-btn admin-btn-sm">Refresh Users</button>
+      </div>
+    </div>
+
+    <div class="admin-prod-toolbar">
+      <input type="search" id="userSearch" class="admin-search-input" placeholder="Search users by name or email…" aria-label="Search users">
+      <select id="userRoleFilter" class="admin-status-select" aria-label="Filter users by role">
+        <option value="">All Roles</option>
+        <option value="customer">Customer</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button type="button" id="userFilterReset" class="admin-btn admin-btn-sm">Reset</button>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table admin-users-table">
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Full Name</th>
+            <th>Email Address</th>
+            <th>Phone Number</th>
+            <th>Account Role</th>
+            <th>Registration Date</th>
+            <th>Account Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="usersBody">
+          <tr><td colspan="8" class="admin-empty">No registered users yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ SUBSCRIBERS ============ -->
+  <section class="admin-panel" id="subscribersSection">
+    <h2 class="admin-panel-title">Newsletter Subscribers</h2>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Subscribed</th>
+          </tr>
+        </thead>
+        <tbody id="subscribersBody">
+          <tr><td colspan="2" class="admin-empty">No subscribers yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ IMAGE MANAGEMENT ============ -->
+  <section class="admin-panel" id="imageManagementPanel">
+    <div class="admin-panel-head">
+      <div class="admin-panel-head-title">
+        <h2 class="admin-panel-title" style="margin:0;padding:0;border:none;">Image Management</h2>
+        <span class="admin-count-pill" id="siteImgCount">0 images</span>
+      </div>
+      <div class="admin-img-toolbar">
+        <select id="siteImgFilter" class="admin-status-select" aria-label="Filter images by category">
+          <option value="">All Categories</option>
+          <option value="hero">Hero Banner</option>
+          <option value="banner">Promo Banner</option>
+          <option value="category-men">Category: Men</option>
+          <option value="category-women">Category: Women</option>
+          <option value="category-accessories">Category: Accessories</option>
+          <option value="gallery">Gallery / Lookbook</option>
+          <option value="login-banner">Login Page Banner</option>
+          <option value="product">Product Image</option>
+          <option value="general">General</option>
+        </select>
+        <div class="admin-view-toggle" role="group" aria-label="Image list view mode">
+          <button type="button" class="admin-view-btn active" data-img-view="grid" aria-pressed="true">Grid</button>
+          <button type="button" class="admin-view-btn" data-img-view="table" aria-pressed="false">Table</button>
+        </div>
+      </div>
+    </div>
+
+    <form id="siteImageForm" class="admin-site-img-form" novalidate>
+      <div class="admin-site-img-fields">
+        <label class="admin-field admin-field-span-2">
+          <span>Image URL *</span>
+          <input type="text" id="siteImgUrl" placeholder="https://example.com/image.jpg or upload below" required autocomplete="off">
+        </label>
+        <label class="admin-field admin-field-span-2">
+          <span>Or Upload Image File</span>
+          <input type="file" id="siteImgFile" accept="image/png,image/jpeg,image/webp,image/gif">
+        </label>
+        <label class="admin-field admin-field-span-2">
+          <span>Image Title / Name *</span>
+          <input type="text" id="siteImgTitle" placeholder="e.g. Summer Collection Hero" required maxlength="120">
+        </label>
+        <label class="admin-field">
+          <span>Category / Placement</span>
+          <select id="siteImgCategory">
+            <option value="hero">Hero Banner</option>
+            <option value="banner">Promo Banner</option>
+            <option value="category-men">Category: Men</option>
+            <option value="category-women">Category: Women</option>
+            <option value="category-accessories">Category: Accessories</option>
+            <option value="gallery">Gallery / Lookbook</option>
+            <option value="login-banner">Login Page Banner</option>
+            <option value="product">Product Image</option>
+            <option value="general" selected>General</option>
+          </select>
+        </label>
+        <label class="admin-field" id="siteImgProductWrap" hidden>
+          <span>Link to Product (optional)</span>
+          <select id="siteImgProduct">
+            <option value="">None (library only)</option>
+          </select>
+        </label>
+        <label class="admin-field admin-field-span-2">
+          <span>Description (optional)</span>
+          <input type="text" id="siteImgDesc" placeholder="Short caption or alt text" maxlength="500">
+        </label>
+      </div>
+
+      <div class="admin-live-preview" id="siteImgPreviewBox" aria-live="polite">
+        <div class="admin-live-preview-placeholder" id="siteImgPreviewPlaceholder">
+          Live preview appears here when you enter a valid image URL or choose a file.
+        </div>
+        <img id="siteImgPreviewImg" alt="Live image preview" hidden>
+        <div class="admin-live-preview-meta" id="siteImgPreviewMeta" hidden></div>
+      </div>
+
+      <div class="admin-field-full admin-form-actions" style="margin-top:0.25rem;">
+        <button type="submit" id="siteImgSubmitBtn" class="admin-btn admin-btn-gold">Save Image</button>
+        <button type="button" id="siteImgCancelBtn" class="admin-btn" hidden>Cancel Edit</button>
+        <span class="admin-login-error" id="siteImgError" style="margin:0;"></span>
+      </div>
+    </form>
+
+    <div id="siteImagesGrid" class="admin-site-img-grid"></div>
+    <div id="siteImagesTableWrap" class="admin-table-wrap" hidden>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Preview</th>
+            <th>Title / Description</th>
+            <th>Category</th>
+            <th>Image URL</th>
+            <th>Updated</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="siteImagesTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ CREATE / EDIT PRODUCT MODAL ============ -->
+<div class="admin-modal" id="editProductModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+  <div class="admin-modal-box admin-modal-box-lg">
+    <div class="admin-modal-head">
+      <div class="admin-modal-head-copy">
+        <div class="admin-modal-eyebrow-row">
+          <span class="admin-eyebrow" id="editModalEyebrow">Edit Product</span>
+          <span class="admin-dirty-badge" id="editDirtyBadge" hidden>Unsaved changes</span>
+        </div>
+        <h2 id="editModalTitle">Edit Product &amp; Images</h2>
+      </div>
+      <button type="button" id="editModalClose" class="admin-modal-close" aria-label="Close modal">&times;</button>
+    </div>
+
+    <div class="admin-discard-bar" id="editDiscardBar" role="alert" hidden>
+      <span>You have unsaved changes. Discard them and close?</span>
+      <div class="admin-discard-actions">
+        <button type="button" id="editDiscardKeepBtn" class="admin-btn admin-btn-sm">Keep Editing</button>
+        <button type="button" id="editDiscardConfirmBtn" class="admin-btn admin-btn-sm admin-btn-danger-solid">Discard Changes</button>
+      </div>
+    </div>
+
+    <form id="editProductForm" class="admin-modal-body" novalidate>
+      <!-- 1. Product Details -->
+      <section class="admin-form-section">
+        <div class="admin-form-section-head">
+          <h3>Product Details</h3>
+          <small>Core information shown across the storefront and search.</small>
+        </div>
+        <div class="admin-edit-grid">
+          <label class="admin-field admin-field-span-2">
+            <span>Product Name *</span>
+            <input type="text" id="editProdName" placeholder="e.g. Lone Star Heavyweight Hoodie" required maxlength="140">
+          </label>
+          <label class="admin-field">
+            <span>Category *</span>
+            <select id="editProdCategory" required>
+              <option value="men">Men</option>
+              <option value="women">Women</option>
+              <option value="accessories">Accessories</option>
+              <option value="t-shirts">T-Shirts</option>
+              <option value="shirts">Shirts</option>
+              <option value="hoodies">Hoodies</option>
+              <option value="jackets">Jackets</option>
+              <option value="jeans">Jeans</option>
+              <option value="trousers">Trousers</option>
+              <option value="shorts">Shorts</option>
+              <option value="dresses">Dresses</option>
+              <option value="shoes">Shoes</option>
+              <option value="__custom__">+ Custom Category…</option>
+            </select>
+          </label>
+          <label class="admin-field admin-field-span-3" id="editCustomCategoryWrap" hidden>
+            <span>Custom Category Slug *</span>
+            <input type="text" id="editCustomCategory" placeholder="e.g. knitwear (lowercase letters, numbers, hyphens)">
+          </label>
+          <label class="admin-field admin-field-span-3">
+            <span>Product Description</span>
+            <textarea id="editProdDescription" rows="3" placeholder="Describe fit, fabric, and details…" maxlength="2000"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <!-- 2. Pricing -->
+      <section class="admin-form-section">
+        <div class="admin-form-section-head">
+          <h3>Pricing</h3>
+          <small>Set regular price and optional sale/discount price in NPR (Rs).</small>
+        </div>
+        <div class="admin-edit-grid">
+          <label class="admin-field">
+            <span>Regular Price (Rs) *</span>
+            <input type="number" id="editProdPrice" min="0" step="1" placeholder="12500" required>
+          </label>
+          <label class="admin-field">
+            <span>Discount Price (Rs)</span>
+            <input type="number" id="editProdDiscountPrice" min="0" step="1" placeholder="0 (optional sale price)">
+          </label>
+          <label class="admin-field" id="editOldPriceWrap">
+            <span>Compare / Original Price (Rs)</span>
+            <input type="number" id="editProdOldPrice" min="0" step="1" placeholder="0 (optional strikethrough)">
+          </label>
+        </div>
+        <div class="admin-price-preview" id="editPricePreview" aria-live="polite"></div>
+      </section>
+
+      <!-- 3. Inventory & Visibility -->
+      <section class="admin-form-section">
+        <div class="admin-form-section-head">
+          <h3>Inventory &amp; Visibility</h3>
+          <small>Manage stock count, storefront status, and featured placement.</small>
+        </div>
+        <div class="admin-edit-grid">
+          <label class="admin-field">
+            <span>Stock Quantity *</span>
+            <input type="number" id="editProdStock" min="0" step="1" value="10" required>
+            <small class="admin-field-hint" id="editStockHint"></small>
+          </label>
+          <label class="admin-field admin-field-span-2">
+            <span>Product Status *</span>
+            <select id="editProdStatus" required>
+              <option value="active">Active (Visible on Storefront)</option>
+              <option value="inactive">Inactive (Hidden from Customers)</option>
+            </select>
+          </label>
+          <div class="admin-field admin-field-span-3">
+            <span>Storefront Sections &amp; Featured Status</span>
+            <div class="admin-tags-row">
+              <label class="admin-check"><input type="checkbox" name="editProdTag" value="featured"> <strong>Featured</strong></label>
+              <label class="admin-check"><input type="checkbox" name="editProdTag" value="trending"> Trending</label>
+              <label class="admin-check"><input type="checkbox" name="editProdTag" value="newArrival"> New Arrival</label>
+              <label class="admin-check"><input type="checkbox" name="editProdTag" value="bestSeller"> Best Seller</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Variants: Sizes & Colors -->
+      <section class="admin-form-section">
+        <div class="admin-form-section-head">
+          <h3>Variants — Sizes &amp; Colors</h3>
+          <small>Select available sizes and manage color swatches.</small>
+        </div>
+        <div class="admin-edit-grid">
+          <div class="admin-field admin-field-span-3">
+            <span>Available Sizes</span>
+            <div class="admin-size-toggles" id="editSizeToggles" role="group" aria-label="Quick size selection">
+              <button type="button" class="admin-size-pill" data-size-toggle="XS">XS</button>
+              <button type="button" class="admin-size-pill" data-size-toggle="S">S</button>
+              <button type="button" class="admin-size-pill" data-size-toggle="M">M</button>
+              <button type="button" class="admin-size-pill" data-size-toggle="L">L</button>
+              <button type="button" class="admin-size-pill" data-size-toggle="XL">XL</button>
+              <button type="button" class="admin-size-pill" data-size-toggle="XXL">XXL</button>
+              <button type="button" class="admin-size-pill" data-size-toggle="S/M">S/M</button>
+              <button type="button" class="admin-size-pill" data-size-toggle="L/XL">L/XL</button>
+              <button type="button" class="admin-size-pill" data-size-toggle="One Size">One Size</button>
+            </div>
+            <input type="text" id="editProdSizes" placeholder="Or type comma-separated sizes: S, M, L, XL, XXL, 32, 34" style="margin-top:0.5rem;">
+          </div>
+
+          <div class="admin-field admin-field-span-3">
+            <div class="admin-field-row-head">
+              <span>Available Colors</span>
+              <button type="button" id="editAddColorBtn" class="admin-btn admin-btn-sm">+ Add Color</button>
+            </div>
+            <div id="editColorsList" class="admin-colors-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Product Images -->
+      <section class="admin-form-section" id="editImagesSection">
+        <div class="admin-form-section-head">
+          <div>
+            <h3>Product Images</h3>
+            <small>First active image is the main photo. Existing images stay untouched until you click Save Changes.</small>
+          </div>
+          <span class="admin-img-summary" id="editImageSummary">0 images</span>
+        </div>
+
+        <div id="editImageGrid" class="admin-image-preview"></div>
+        <input type="file" id="editReplaceImageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+
+        <div class="admin-img-add-controls">
+          <label class="admin-field" style="margin-bottom:0;">
+            <span>Upload New Image(s)</span>
+            <input type="file" id="editImageFile" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+            <small class="admin-field-hint">PNG, JPG, WebP, or GIF up to 5 MB each. Saved to <code>frontend/uploads/</code> on Save.</small>
+          </label>
+
+          <div class="admin-field" style="margin-bottom:0;">
+            <span>Add Image by URL</span>
+            <div class="admin-url-row">
+              <input type="text" id="editImageUrl" placeholder="https://... or uploads/...">
+              <button type="button" id="editAddUrlBtn" class="admin-btn">Add URL</button>
+            </div>
+            <small class="admin-field-hint" id="editUrlHint"></small>
+          </div>
+        </div>
+      </section>
+
+      <p class="admin-login-error" id="editModalError" role="alert" style="margin:0.85rem 0 0;"></p>
+    </form>
+
+    <div class="admin-modal-foot">
+      <div class="admin-modal-foot-left">
+        <button type="button" id="editModalReset" class="admin-btn" disabled>Reset</button>
+      </div>
+      <div class="admin-modal-foot-right">
+        <button type="button" id="editModalCancel" class="admin-btn">Cancel</button>
+        <button type="submit" form="editProductForm" id="editModalSave" class="admin-btn admin-btn-gold">
+          <span class="admin-btn-spinner" aria-hidden="true"></span>
+          <span class="admin-btn-label">Save Changes</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DELETE CONFIRMATION MODAL ============ -->
+<div class="admin-modal" id="deleteConfirmModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+  <div class="admin-modal-box admin-modal-box-sm">
+    <div class="admin-modal-head">
+      <div>
+        <span class="admin-eyebrow">Confirm Action</span>
+        <h2 id="deleteModalTitle">Delete Product?</h2>
+      </div>
+      <button type="button" id="deleteModalClose" class="admin-modal-close" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="admin-modal-body">
+      <div class="admin-delete-target" id="deleteModalTarget"></div>
+      <p class="admin-delete-note">This permanently removes the product from the database. Products referenced in pending, processing, or shipped orders cannot be deleted.</p>
+      <p class="admin-login-error" id="deleteModalError" style="margin:0.75rem 0 0;"></p>
+    </div>
+    <div class="admin-modal-foot">
+      <button type="button" id="deleteModalCancel" class="admin-btn">Cancel</button>
+      <button type="button" id="deleteModalInactiveBtn" class="admin-btn" hidden>Set Inactive Instead</button>
+      <button type="button" id="deleteModalConfirm" class="admin-btn admin-btn-danger-solid">Delete Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DELETE USER CONFIRMATION MODAL ============ -->
+<div class="admin-modal" id="deleteUserModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="deleteUserModalTitle">
+  <div class="admin-modal-box admin-modal-box-sm">
+    <div class="admin-modal-head">
+      <div>
+        <span class="admin-eyebrow">Confirm Action</span>
+        <h2 id="deleteUserModalTitle">Delete User?</h2>
+      </div>
+      <button type="button" id="deleteUserModalClose" class="admin-modal-close" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="admin-modal-body">
+      <div class="admin-delete-target" id="deleteUserModalTarget"></div>
+      <p class="admin-delete-warn" style="margin-top:0.75rem;">Are you sure you want to delete this user? This action cannot be undone.</p>
+      <p class="admin-field-hint" style="margin-top:0.45rem;">If this user has existing orders, the account will be deactivated and anonymized so order history and financial records are preserved.</p>
+      <p class="admin-login-error" id="deleteUserModalError" role="alert"></p>
+    </div>
+    <div class="admin-modal-foot">
+      <div class="admin-modal-foot-left"></div>
+      <div class="admin-modal-foot-right">
+        <button type="button" id="deleteUserModalCancel" class="admin-btn">Cancel</button>
+        <button type="button" id="deleteUserModalConfirm" class="admin-btn admin-btn-danger">Delete User</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

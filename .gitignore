@@ -2,3 +2,4 @@ atlas-credentials.env
 backend/.env
 backend/node_modules/
 backend/data/
+.DS_Store
